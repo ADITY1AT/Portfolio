@@ -1,0 +1,32 @@
+Aditya Kumar Parashar
+ML Engineer | Building AI for the real world
+maiadihoon@gmail.com
+https://github.com/ADITY1AT
+https://www.linkedin.com/in/aditya-kumar-parashar-631218371/
+India
+Kalinga Institute of Industrial Technology
+B.Tech Computer Science
+2027
+Python, C, Java
+TensorFlow, PyTorch, Scikit-learn, NumPy, Pandas
+HTML, CSS, JavaScript, React
+Git, VS Code, Linux, Jupyter
+3
+Agricultural Drone
+8-arm drone for distributing fertilizer in fields
+Raspberry Pi, Python, Arduino, IoT sensors
+Manual fertilizer distribution is slow and uneven
+Covers 2x more area than manual distribution
+https://github.com/ADITY1AT
+Customer Churn Prediction
+ML model to predict customer churn in SaaS
+Python, TensorFlow, Scikit-learn
+Companies lose revenue when customers unexpectedly cancel subscriptions
+Achieved 92% accuracy, helping reduce churn by 15% in test cohort
+https://github.com/ADITY1AT
+Developer Portfolio
+Interactive developer portfolio website
+React, Node.js, HTML, CSS
+Need a centralized, professional way to showcase ML and Web projects
+Increased project visibility and serves as a living resume
+https://github.com/ADITY1AT

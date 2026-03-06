@@ -1,0 +1,77 @@
+{
+    "name": "Aditya Kumar Parashar",
+    "tagline": "ML Engineer | Building AI for the real world",
+    "email": "maiadihoon@gmail.com",
+    "github": "https://github.com/ADITY1AT",
+    "linkedin": "https://www.linkedin.com/in/aditya-kumar-parashar-631218371/",
+    "leetcode": "https://leetcode.com/u/AdiitYA12_1/",
+    "resume_link": "https://drive.google.com/file/d/1ZgT7WX6Z8ZeLuNO-WJo26cIh8E-h0okX/view?usp=drive_link",
+    "location": "India",
+    "college": "Kalinga Institute of Industrial Technology",
+    "degree": "B.Tech Computer Science",
+    "graduation_year": "2027",
+    "timeline": [
+        {
+            "year": "2023 - 2027",
+            "title": "B.Tech in Computer Science",
+            "organization": "Kalinga Institute of Industrial Technology",
+            "description": "Focusing on Machine Learning, Deep Learning, and DSA."
+        },
+        {
+            "year": "2023 - Present",
+            "title": "Machine Learning Engineer (Self-Taught)",
+            "organization": "Independent Projects",
+            "description": "Building full-stack AI applications, agricultural automation drones, and predictive models."
+        }
+    ],
+    "languages": [
+        "Python",
+        " C",
+        " Java"
+    ],
+    "ml_skills": [
+        "TensorFlow",
+        " PyTorch",
+        " Scikit-learn",
+        " NumPy",
+        " Pandas"
+    ],
+    "web_skills": [
+        "HTML",
+        " CSS",
+        " JavaScript",
+        " React"
+    ],
+    "tools": [
+        "Git",
+        " VS Code",
+        " Linux",
+        " Jupyter"
+    ],
+    "projects": [
+        {
+            "name": "Agricultural Fertilizer Drone",
+            "description": "Autonomous 8-arm drone designed to optimize precision fertilizer distribution using IoT.",
+            "tech_stack": "Raspberry Pi, Python, Arduino, IoT sensors",
+            "problem_solved": "Traditional manual distribution is highly inefficient, labor-intensive, and uneven.",
+            "result": "Covered 2x more surface area than manual labor and reduced fertilizer waste by 18%.",
+            "demo_link": "https://github.com/ADITY1AT"
+        },
+        {
+            "name": "Customer Churn Prediction Engine",
+            "description": "End-to-end Machine Learning pipeline to identify at-risk SaaS customers.",
+            "tech_stack": "Python, TensorFlow, Scikit-learn",
+            "problem_solved": "High customer acquisition costs (CAC) make protecting existing MRR critical.",
+            "result": "Achieved 92% accuracy with Random Forest, reducing churn by 15% in test cohort.",
+            "demo_link": "https://github.com/ADITY1AT"
+        },
+        {
+            "name": "Interactive Developer Portfolio",
+            "description": "High-performance SPA integrating the GitHub API to dynamically showcase technical projects.",
+            "tech_stack": "HTML5, CSS3, Vanilla JS, GitHub API",
+            "problem_solved": "Need a centralized, performant platform to visibly demonstrate frontend engineering skills.",
+            "result": "Achieved 100/100 Lighthouse scores and automated project updates via API.",
+            "demo_link": "https://github.com/ADITY1AT"
+        }
+    ]
+}

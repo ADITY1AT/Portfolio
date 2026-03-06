@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Aditya Kumar Parashar | Portfolio</title>
+    
+    <!-- SEO / Open Graph Meta Tags -->
+    <meta name="description" content="ML Engineer | Building AI for the real world">
+    <meta property="og:title" content="Aditya Kumar Parashar | Developer Portfolio">
+    <meta property="og:description" content="ML Engineer | Building AI for the real world">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://avatars.githubusercontent.com/ADITY1AT?v=4">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg: #0a0a0f;
+            --surface: #111118;
+            --border: #1e1e2e;
+            --accent: #7c3aed;
+            --accent2: #06b6d4;
+            --text: #e2e8f0;
+            --muted: #64748b;
+            --card: #13131d;
+        }
+
+        [data-theme="light"] {
+            --bg: #f8fafc;
+            --surface: #f1f5f9;
+            --border: #e2e8f0;
+            --accent: #6d28d9;
+            --accent2: #0284c7;
+            --text: #0f172a;
+            --muted: #475569;
+            --card: #ffffff;
+        }
+
+        /* BACKGROUND ANIMATION */
+        .bg-mesh {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: linear-gradient(45deg, var(--bg), var(--surface), var(--card), var(--bg));
+            background-size: 400% 400%; animation: gradientBG 15s ease infinite;
+            z-index: -2; pointer-events: none;
+        }
+        @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        /* NAV */
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 100;
+            background: rgba(10,10,15,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center;
+        }
+        [data-theme="light"] nav { background: rgba(248, 250, 252, 0.85); }
+        
+        .nav-logo { font-family: 'JetBrains Mono', monospace; font-size: 1.1rem; color: var(--accent2); font-weight: bold; }
+        .nav-links { display: flex; align-items: center; }
+        .nav-links a { color: var(--muted); text-decoration: none; margin-left: 2rem; font-size: 0.9rem; transition: color 0.2s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--text); }
+
+        /* TOGGLES */
+        .toggles { display: flex; align-items: center; margin-left: 2rem; gap: 1rem; }
+        .icon-btn { background: transparent; border: none; font-size: 1.2rem; transition: transform 0.2s; color: var(--text); }
+
+        /* HERO & 3D PARTICLES */
+        #hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 0 10%; position: relative; }
+        #hero-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: auto; opacity: 0.6; }
+        .hero-label, .hero-name, .hero-tagline, .hero-cta { z-index: 1; position: relative; }
+        .hero-label { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent2); margin-bottom: 1rem; letter-spacing: 0.1em; }
+        .hero-name { font-size: clamp(3rem, 8vw, 6rem); font-weight: 700; line-height: 1.05; background: linear-gradient(135deg, var(--text) 0%, var(--muted) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 1rem; }
+        .hero-tagline {
+            font-size: clamp(1rem, 2.5vw, 1.4rem); color: var(--muted); max-width: 600px; margin-bottom: 2.5rem;
+            display: inline-block; border-right: 2px solid var(--accent); white-space: nowrap; overflow: hidden;
+            animation: typing 3s steps(40, end) 2.5s both, blink-caret .75s step-end infinite;
+        }
+        @keyframes typing { from { width: 0 } to { width: 100% } }
+        @keyframes blink-caret { from, to { border-color: transparent } 50% { border-color: var(--accent); } }
+        @media (max-width: 768px) { .hero-tagline { white-space: normal; border-right: none; animation: none; width: 100%; } }
+
+        .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .btn { padding: 0.75rem 1.75rem; border-radius: 8px; font-size: 0.95rem; font-weight: 600; text-decoration: none; transition: all 0.2s; display: inline-block; text-align: center; }
+        .btn-primary { background: var(--accent); color: white; border: 1px solid var(--accent); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(124,58,237,0.4); }
+        .btn-outline { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+        .btn-outline:hover { border-color: var(--accent2); color: var(--accent2); box-shadow: 0 4px 20px rgba(6,182,212,0.2); }
+
+        /* SCROLL ANIMATIONS */
+        .fade-in-section { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; will-change: opacity, visibility; }
+        .fade-in-section.is-visible { opacity: 1; transform: none; }
+
+        /* SECTIONS */
+        section { padding: 6rem 10%; margin-top: 2rem; position: relative; z-index: 10; scroll-margin-top: 4rem; }
+        .section-label { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.5rem; }
+        .section-title { font-size: 2.5rem; font-weight: 700; margin-bottom: 3rem; }
+
+        /* ABOUT */
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .about-text p { color: var(--muted); margin-bottom: 1rem; font-size: 1.05rem; }
+        .info-item { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.25rem; background: var(--card); border: 1px solid var(--border); border-radius: 10px; transition: transform 0.2s; }
+        .info-item:hover { transform: translateX(5px); border-color: var(--accent2); }
+        .info-label { color: var(--muted); font-size: 0.85rem; }
+        .info-value { font-weight: 600; font-size: 0.95rem; }
+
+        /* GH CHART */
+        .gh-chart-container {
+            background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 2rem;
+            overflow-x: auto; margin-top: 2rem; transition: transform 0.3s;
+        }
+        .gh-chart-container:hover { transform: scale(1.01); border-color: var(--accent2); }
+        .gh-chart-img { min-width: 700px; width: 100%; }
+        /* Invert for dark theme to look properly styled, unless we fetch specific colored */
+        [data-theme="dark"] .gh-chart-img { filter: invert(0.9) hue-rotate(180deg) brightness(1.2); }
+
+        /* TERMINAL */
+        .terminal-container { background: #0f0f13; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.3); font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; max-width: 800px; margin: 0 auto; }
+        [data-theme="light"] .terminal-container { background: #1e1e24; }
+        .terminal-header { background: rgba(255,255,255,0.05); padding: 0.5rem 1rem; display: flex; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .dot { width: 12px; height: 12px; border-radius: 50%; margin-right: 0.5rem; display: inline-block; }
+        .dot.red { background: #ff5f56; } .dot.yellow { background: #ffbd2e; } .dot.green { background: #27c93f; }
+        .terminal-title { color: #8b949e; margin-left: auto; margin-right: auto; font-size: 0.8rem; letter-spacing: 0.05em; }
+        .terminal-body { padding: 1rem; max-height: 250px; overflow-y: auto; color: #a9b7c6; }
+        .terminal-input-line { display: flex; align-items: center; padding: 0 1rem 1rem 1rem; }
+        .prompt { color: #27c93f; margin-right: 0.75rem; white-space: nowrap; }
+        #terminal-input { background: transparent; border: none; color: #e2e8f0; font-family: inherit; font-size: inherit; width: 100%; outline: none; }
+
+        /* PROJECTS */
+        .filter-controls { display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
+        .filter-btn { background: var(--surface); color: var(--muted); border: 1px solid var(--border); padding: 0.5rem 1.25rem; border-radius: 100px; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; transition: all 0.2s; }
+        .filter-btn.active, .filter-btn:hover { background: var(--accent); color: white; border-color: var(--accent); transform: translateY(-2px); }
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.5rem; }
+        .project-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.75rem; transition: all 0.25s; display: flex; flex-direction: column; gap: 0.75rem; }
+        .project-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 16px 40px rgba(124,58,237,0.15); }
+        .github-stats-bar { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-top: 0.5rem; }
+        .tech-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+        .tech-tag { font-size: 0.75rem; padding: 0.2rem 0.65rem; border-radius: 4px; background: rgba(124,58,237,0.15); color: #a78bfa; font-family: 'JetBrains Mono', monospace; }
+
+        /* AI CHAT WIDGET */
+        #ai-widget { position: fixed; bottom: 2rem; right: 2rem; z-index: 1000; font-family: 'Space Grotesk', sans-serif; }
+        .ai-chat-btn { background: var(--accent); color: white; border: none; padding: 1rem; border-radius: 50%; font-size: 1.5rem; box-shadow: 0 10px 30px rgba(124,58,237,0.4); transition: transform 0.3s; width: 60px; height: 60px; display: flex; justify-content: center; align-items: center; }
+        .ai-chat-btn:hover { transform: scale(1.1) rotate(10deg); }
+        .ai-chat-window { display: none; position: absolute; bottom: 80px; right: 0; width: 350px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 20px 40px rgba(0,0,0,0.5); overflow: hidden; transform-origin: bottom right; animation: popup 0.3s ease-out forwards; }
+        @keyframes popup { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+        .ai-chat-header { background: var(--surface); padding: 1rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        .ai-chat-title { font-weight: bold; font-size: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+        .ai-chat-title span { width: 8px; height: 8px; background: #27c93f; border-radius: 50%; display: inline-block; box-shadow: 0 0 5px #27c93f; }
+        .ai-chat-close { background: none; border: none; color: var(--muted); font-size: 1.2rem; }
+        .ai-chat-body { padding: 1rem; height: 250px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; }
+        .ai-msg { padding: 0.75rem 1rem; border-radius: 12px; font-size: 0.9rem; max-width: 85%; line-height: 1.4; }
+        .ai-msg.bot { background: var(--surface); color: var(--text); align-self: flex-start; border-bottom-left-radius: 2px; }
+        .ai-msg.user { background: var(--accent); color: white; align-self: flex-end; border-bottom-right-radius: 2px; }
+        .ai-chat-input { display: flex; border-top: 1px solid var(--border); padding: 0.5rem; background: var(--surface); }
+        .ai-chat-input input { flex-grow: 1; background: transparent; border: none; color: var(--text); padding: 0.5rem; outline: none; font-family: inherit; }
+        .ai-chat-input button { background: var(--accent); color: white; border: none; padding: 0.5rem 1rem; border-radius: 8px; font-weight: bold; }
+        
+        @media (max-width: 768px) {
+            .gh-chart-container { padding: 1rem; }
+            #ai-widget { bottom: 1rem; right: 1rem; }
+            .ai-chat-window { width: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- BOOT SCREEN -->
+<div id="boot-screen">
+    <div id="boot-text"></div>
+</div>
+
+<div class="bg-mesh"></div>
+
+<nav>
+    <div class="nav-logo hover-target">aditya.dev</div>
+    <div class="nav-links">
+        <a href="#about" class="hover-target">About</a>
+        <a href="#github-graph-section" class="hover-target">Graph</a>
+        <a href="#projects" class="hover-target">Projects</a>
+        <a href="#contact" class="hover-target">Contact</a>
+    </div>
+    <div class="toggles">
+        <button id="sound-toggle" class="icon-btn hover-target" aria-label="Toggle Sound">🔊</button>
+        <button id="theme-toggle" class="icon-btn hover-target" aria-label="Toggle Theme">☀️</button>
+    </div>
+</nav>
+
+<section id="hero">
+    <canvas id="hero-canvas"></canvas>
+    <p class="hero-label">// ML Engineer & Developer</p>
+    <h1 class="hero-name hover-target-light">Aditya Kumar Parashar</h1>
+    <div style="width: 100%;"><p class="hero-tagline">ML Engineer | Building AI for the real world</p></div>
+    <div class="hero-cta">
+        <a href="https://drive.google.com/file/d/1ZgT7WX6Z8ZeLuNO-WJo26cIh8E-h0okX/view?usp=drive_link" class="btn btn-primary hover-target" target="_blank" rel="noopener noreferrer">Download Resume 📄</a>
+        <a href="#projects" class="btn btn-outline hover-target">View My Work</a>
+        <a href="https://github.com/ADITY1AT" class="btn btn-outline hover-target" target="_blank">GitHub →</a>
+    </div>
+</section>
+
+<section id="about" class="fade-in-section">
+    <p class="section-label">// about me</p>
+    <h2 class="section-title">Who I Am</h2>
+    <div class="about-grid">
+        <div class="about-text">
+            <p>I'm a B.Tech Computer Science student at Kalinga Institute of Industrial Technology, passionate about applying Machine Learning and Deep Learning to solve real-world problems.</p>
+            <p>I have hands-on experience building ML pipelines, full-stack web applications, and even hardware projects like agricultural drones.</p>
+            <p>My goal is to become a world-class ML Engineer — someone who doesn't just understand the theory, but ships production-ready AI systems.</p>
+            
+            <div style="margin-top: 2rem;">
+                <p class="section-label" style="margin-bottom: 1rem;">// my toolkit</p>
+                <span class="skill-tag hover-target">Python</span>
+<span class="skill-tag hover-target">C</span>
+<span class="skill-tag hover-target">Java</span>
+<span class="skill-tag hover-target">TensorFlow</span>
+<span class="skill-tag hover-target">PyTorch</span>
+<span class="skill-tag hover-target">Scikit-learn</span>
+<span class="skill-tag hover-target">NumPy</span>
+<span class="skill-tag hover-target">Pandas</span>
+<span class="skill-tag hover-target">HTML</span>
+<span class="skill-tag hover-target">CSS</span>
+<span class="skill-tag hover-target">JavaScript</span>
+<span class="skill-tag hover-target">React</span>
+<span class="skill-tag hover-target">Git</span>
+<span class="skill-tag hover-target">VS Code</span>
+<span class="skill-tag hover-target">Linux</span>
+<span class="skill-tag hover-target">Jupyter</span>
+            </div>
+        </div>
+        <div class="about-info">
+            <div class="info-item hover-target-light">
+                <div style="width: 100%;">
+                    <div class="info-label">Education</div>
+                    <div class="info-value">B.Tech Computer Science</div>
+                    <div class="info-label">Kalinga Institute of Industrial Technology</div>
+                </div>
+            </div>
+            
+            <div class="info-item hover-target-light" style="display: flex; flex-direction: column; align-items: stretch; background: rgba(255,161,22,0.05); border-color: rgba(255,161,22,0.3);">
+                <div class="info-label" style="color: #ffa116; margin-bottom: 0.5rem; text-align: center; font-weight: bold;">Live LeetCode Stats</div>
+                <div style="display: flex; justify-content: space-around; width: 100%;">
+                    <div style="text-align: center;"><div class="info-value" style="font-size: 1.5rem;" id="lc-total">-</div><div class="info-label" style="font-size: 0.75rem;">Total</div></div>
+                    <div style="text-align: center;"><div class="info-value" id="lc-easy" style="color: #00b8a3; font-size: 1.25rem;">-</div><div class="info-label" style="font-size: 0.75rem;">Easy</div></div>
+                    <div style="text-align: center;"><div class="info-value" id="lc-medium" style="color: #ffc01e; font-size: 1.25rem;">-</div><div class="info-label" style="font-size: 0.75rem;">Med</div></div>
+                    <div style="text-align: center;"><div class="info-value" id="lc-hard" style="color: #ff375f; font-size: 1.25rem;">-</div><div class="info-label" style="font-size: 0.75rem;">Hard</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- GREEN SQUARES COMMIT GRAPH -->
+<section id="github-graph-section" class="fade-in-section">
+    <p class="section-label">// consistency</p>
+    <h2 class="section-title">Code Contributions</h2>
+    <p style="color: var(--muted); margin-bottom: 1rem;">Tracking my daily commits over the past year.</p>
+    <div class="gh-chart-container hover-target-light">
+        <!-- Using rshah's ghchart API. Transparent SVG. -->
+        <img class="gh-chart-img" src="https://ghchart.rshah.org/ADITY1AT" alt="Aditya Kumar Parashar's Github Chart" />
+    </div>
+</section>
+
+<section id="terminal-section" class="fade-in-section">
+    <p class="section-label">// command line</p>
+    <h2 class="section-title">Interactive Terminal</h2>
+    <div class="terminal-container hover-target-light">
+        <div class="terminal-header">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="terminal-title">guest@aditya-portfolio:~</span>
+        </div>
+        <div class="terminal-body" id="terminal-body">
+            <p>Welcome to AdityaOS v1.0. Type <span style="color: var(--accent2);">help</span> to see available commands.</p>
+        </div>
+        <div class="terminal-input-line">
+            <span class="prompt">guest@aditya-portfolio:~$</span>
+            <input type="text" id="terminal-input" class="hover-target" autocomplete="off" spellcheck="false">
+        </div>
+    </div>
+</section>
+
+<section id="projects" class="fade-in-section">
+    <div id="github-repos">
+        <p class="section-label">// my work</p>
+        <h2 class="section-title">Open Source Projects</h2>
+        
+        <div class="filter-controls">
+            <button class="filter-btn active hover-target" data-filter="all">All</button>
+            <button class="filter-btn hover-target" data-filter="Python">Python / ML</button>
+            <button class="filter-btn hover-target" data-filter="JavaScript">Web / JS</button>
+        </div>
+
+        <div class="projects-grid" id="github-grid">
+            <p style="color: var(--muted); grid-column: 1 / -1;">Loading repositories...</p>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="fade-in-section">
+    <p class="section-label">// get in touch</p>
+    <h2 class="section-title">Contact Me</h2>
+    <div style="background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 3rem; max-width: 600px; margin: 0 auto;" class="hover-target-light">
+        <p style="color: var(--muted); margin-bottom: 2rem; text-align: center;">I'm open to internships, collaborations, and full-time ML engineering roles.</p>
+        
+        <form action="https://formsubmit.co/maiadihoon@gmail.com" method="POST" style="display: flex; flex-direction: column; gap: 1rem;">
+            <input type="hidden" name="_subject" value="New submission from Portfolio!">     
+            <input type="email" name="email" placeholder="Your Email Address" required style="width: 100%; padding: 1rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); outline: none;" class="hover-target">
+            <textarea name="message" placeholder="Your Message" rows="5" required style="width: 100%; padding: 1rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); outline: none;" class="hover-target"></textarea>
+            <button type="submit" class="btn btn-primary hover-target">Send Message 🚀</button>
+        </form>
+    </div>
+</section>
+
+<br><br><br>
+
+<!-- AI CHAT WIDGET -->
+<div id="ai-widget">
+    <div class="ai-chat-window" id="ai-chat-window">
+        <div class="ai-chat-header">
+            <div class="ai-chat-title"><span></span> Aditya AI Assistant</div>
+            <button class="ai-chat-close hover-target" id="ai-chat-close">✖</button>
+        </div>
+        <div class="ai-chat-body" id="ai-chat-body">
+            <div class="ai-msg bot">Hi! I'm an AI trained on Aditya's resume. Ask me about his skills, projects, or background!</div>
+        </div>
+        <form class="ai-chat-input" id="ai-chat-form">
+            <input type="text" id="ai-input" placeholder="Ask something..." class="hover-target" autocomplete="off" required>
+            <button type="submit" class="hover-target">↗</button>
+        </form>
+    </div>
+    <button class="ai-chat-btn hover-target" id="ai-chat-open">💬</button>
+</div>
+
+<script>
+    // -------------------------------------------------------------------------
+    // 1. BOOT SEQUENCE PRELOADER
+    // -------------------------------------------------------------------------
+    const bootLines = [
+        "Initializing AdityaOS kernel...",
+        "Loading deep learning weights... [OK]",
+        "Mounting HTML layout drives... [OK]",
+        "Starting visual UI servers... [OK]",
+        "System Ready. Welcome."
+    ];
+    const bootTextEl = document.getElementById('boot-text');
+    const bootScreen = document.getElementById('boot-screen');
+    
+    // Quick typing effect for boot screen
+    let lineIdx = 0;
+    function typeBootLines() {
+        if(lineIdx < bootLines.length) {
+            const div = document.createElement('div');
+            div.className = 'boot-line';
+            div.textContent = `> ${bootLines[lineIdx]}`;
+            bootTextEl.appendChild(div);
+            // play UI tick
+            if(audioEnabled) playTick(800, 0.02);
+            lineIdx++;
+            setTimeout(typeBootLines, 200 + Math.random() * 200);
+        } else {
+            setTimeout(() => {
+                bootScreen.style.opacity = '0';
+                setTimeout(() => bootScreen.style.display = 'none', 500);
+            }, 500);
+        }
+    }
+
+    // -------------------------------------------------------------------------
+    // 2. TASTEFUL UI SOUND DESIGN (Web Audio API)
+    // -------------------------------------------------------------------------
+    let audioCtx = null;
+    let audioEnabled = false;
+    const soundToggle = document.getElementById('sound-toggle');
+
+    soundToggle.addEventListener('click', () => {
+        if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        audioEnabled = !audioEnabled;
+        soundToggle.textContent = audioEnabled ? '🔊' : '🔇';
+        if(audioEnabled && audioCtx.state === 'suspended') audioCtx.resume();
+        if(audioEnabled) playTick(600, 0.05); // test beep
+    });
+
+    // Synthesize a short, soft "tick" or "click"
+    function playTick(freq = 400, dur = 0.03, type = 'sine') {
+        if (!audioEnabled || !audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type; osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.1, audioCtx.currentTime); // very subtle vol
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + dur);
+    }
+
+    // Bind audio to native interactions
+    document.addEventListener('click', (e) => {
+        if(e.target.closest('a') || e.target.closest('button')) playTick(800, 0.05);
+    });
+    document.addEventListener('mouseover', (e) => {
+        if(e.target.classList.contains('hover-target') || e.target.closest('a') || e.target.closest('button')) {
+            playTick(300, 0.02, 'triangle');
+        }
+    });
+
+    // -------------------------------------------------------------------------
+    // 3. "CHAT WITH MY AI" WIDGET (Rule-based simple engine)
+    // -------------------------------------------------------------------------
+    const aiOpen = document.getElementById('ai-chat-open');
+    const aiClose = document.getElementById('ai-chat-close');
+    const aiWindow = document.getElementById('ai-chat-window');
+    const aiBody = document.getElementById('ai-chat-body');
+    const aiForm = document.getElementById('ai-chat-form');
+    const aiInput = document.getElementById('ai-input');
+
+    // Comprehensive context matching dataset based on Aditya's resume
+    const aiKnowledge = [
+        { keys: ['aditya', 'about', 'who', 'tell me', 'summary', 'profile', 'background', 'intro'], ans: "Aditya Kumar Parashar is an ML Engineer and CS student at KIIT (Graduating 2027). He builds real-world AI applications, predictive models, and full-stack platforms. He is highly active on LeetCode (500+ solved) and is open to internships and full-time ML roles!" },
+        { keys: ['tech', 'skill', 'stack', 'language', 'tools', 'languages', 'programming'], ans: "Aditya specializes in Python, C, Java, and ML tools like TensorFlow, PyTorch, NumPy, Pandas, and Scikit-Learn. He also builds full-stack apps with HTML, CSS, JavaScript, and React." },
+        { keys: ['college', 'education', 'degree', 'university', 'kiit', 'study', 'student'], ans: "He is currently pursuing his B.Tech in Computer Science at Kalinga Institute of Industrial Technology, expected to graduate in 2027." },
+        { keys: ['project', 'work', 'drone', 'chern', 'churn', 'portfolio', 'build', 'projects'], ans: "His top projects include an 8-arm IoT Agricultural Drone that doubled fertilizer coverage, a Customer Churn Prediction model predicting with 92% accuracy, and this very portfolio site." },
+        { keys: ['experience', 'internship', 'job', 'work experience', 'history', 'role'], ans: "He is a self-taught Machine Learning Engineer who has spent since 2023 building independent full-stack AI applications, predictive models, and hardware integrations." },
+        { keys: ['location', 'where', 'city', 'country', 'live'], ans: "Aditya is based in India." },
+        { keys: ['resume', 'cv', 'download', 'pdf'], ans: "You can download his full resume using the 'Download Resume' button at the top of the page!" },
+        { keys: ['github', 'repo', 'code', 'open source'], ans: "You can view all of his open-source code on GitHub at https://github.com/ADITY1AT." },
+        { keys: ['linkedin', 'connect', 'social'], ans: "You can connect with him on LinkedIn at www.linkedin.com/in/aditya-kumar-parashar-631218371/" },
+        { keys: ['contact', 'email', 'reach', 'hire', 'message'], ans: "You can reach Aditya directly at maiadihoon@gmail.com, or use the contact form at the bottom of the page!" },
+        { keys: ['hello', 'hi', 'hey', 'sup', 'greetings'], ans: "Hey! I'm Aditya's AI duplicate. I am trained on his resume data. What would you like to know about his skills or experience?" },
+        { keys: ['machine learning', 'ml', 'ai', 'artificial intelligence', 'data', 'deep learning'], ans: "He is an ML Engineer passionate about applying deep learning and AI to real-world problems. His toolkit includes PyTorch, TensorFlow, Pandas, and Scikit-learn." },
+        { keys: ['leetcode', 'dsa', 'competitive programming', 'algo', 'algorithms', 'data structures'], ans: "Aditya is highly active on LeetCode with over 545 problems solved (182 Easy, 305 Medium, 58 Hard) at leetcode.com/u/AdiitYA12_1/." }
+    ];
+
+    aiOpen.addEventListener('click', () => { aiWindow.style.display = 'block'; aiOpen.style.display = 'none'; });
+    aiClose.addEventListener('click', () => { aiWindow.style.display = 'none'; aiOpen.style.display = 'flex'; });
+
+    aiForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const userText = aiInput.value.trim();
+        if(!userText) return;
+        
+        // Push user message
+        aiBody.innerHTML += `<div class="ai-msg user">${userText}</div>`;
+        aiInput.value = '';
+        aiBody.scrollTop = aiBody.scrollHeight;
+        if(audioEnabled) playTick(900, 0.05);
+
+        // Calculate AI response
+        setTimeout(() => {
+            const lowerCased = userText.toLowerCase();
+            let match = aiKnowledge.find(k => k.keys.some(key => lowerCased.includes(key)));
+            let responseText = match ? match.ans : "I don't have that specifically in my dataset, but you can definitely ask him via maiadihoon@gmail.com!";
+            
+            aiBody.innerHTML += `<div class="ai-msg bot">${responseText}</div>`;
+            aiBody.scrollTop = aiBody.scrollHeight;
+            if(audioEnabled) playTick(400, 0.1, 'square');
+        }, 600);
+    });
+
+    // -------------------------------------------------------------------------
+    // 5. OTHER SCRIPTS (Theme, 3D Canvas, Terminal, LeetCode, GitHub API)
+    // -------------------------------------------------------------------------
+
+    // Start boot sequence ON LOAD
+    window.addEventListener('load', () => {
+        setTimeout(typeBootLines, 500);
+    });
+
+    // Theme Toggle
+    const toggleBtn = document.getElementById('theme-toggle');
+    const htmlEl = document.documentElement;
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) {
+        htmlEl.setAttribute('data-theme', savedTheme);
+        toggleBtn.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+    }
+    toggleBtn.addEventListener('click', () => {
+        const newTheme = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        htmlEl.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        toggleBtn.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+    });
+
+    // 3D Canvas Particles
+    const canvas = document.getElementById('hero-canvas');
+    if (canvas) {
+        const ctx = canvas.getContext('2d');
+        let width, height, particles;
+        function initParticles() {
+            width = canvas.width = canvas.parentElement.offsetWidth; height = canvas.height = canvas.parentElement.offsetHeight;
+            particles = [];
+            for (let i = 0; i < (window.innerWidth < 768 ? 40 : 80); i++) {
+                particles.push({ x: Math.random() * width, y: Math.random() * height, vx: (Math.random() - 0.5) * 0.7, vy: (Math.random() - 0.5) * 0.7, radius: Math.random() * 2 + 1 });
+            }
+        }
+        function drawParticles() {
+            ctx.clearRect(0, 0, width, height);
+            const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+            ctx.fillStyle = isLight ? 'rgba(109, 40, 217, 0.5)' : 'rgba(124, 58, 237, 0.5)';
+            ctx.strokeStyle = isLight ? 'rgba(2, 132, 199, 0.15)' : 'rgba(6, 182, 212, 0.15)';
+            ctx.lineWidth = 1;
+            particles.forEach(p => {
+                p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > width) p.vx *= -1; if (p.y < 0 || p.y > height) p.vy *= -1;
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2); ctx.fill();
+            });
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x, dy = particles[i].y - particles[j].y;
+                    if (dx*dx + dy*dy < 14400) { ctx.beginPath(); ctx.moveTo(particles[i].x, particles[i].y); ctx.lineTo(particles[j].x, particles[j].y); ctx.stroke(); }
+                }
+            }
+            requestAnimationFrame(drawParticles);
+        }
+        initParticles(); drawParticles(); window.addEventListener('resize', initParticles);
+        let mouseP = { x: null, y: null };
+        canvas.addEventListener('mousemove', (e) => { const rect = canvas.getBoundingClientRect(); mouseP.x = e.clientX - rect.left; mouseP.y = e.clientY - rect.top; });
+        canvas.addEventListener('mouseleave', () => { mouseP.x = null; mouseP.y = null; });
+        
+        const originalDraw = drawParticles;
+        drawParticles = function() {
+            if (mouseP.x != null) {
+                particles.forEach(p => {
+                    const dx = p.x - mouseP.x, dy = p.y - mouseP.y;
+                    if (dx*dx + dy*dy < 10000) { p.x += dx * 0.02; p.y += dy * 0.02; }
+                });
+            }
+            originalDraw();
+        }
+    }
+
+    // LeetCode Stats Fetching
+    async function fetchLeetcode() {
+        const lcUrl = "https://leetcode.com/u/AdiitYA12_1/";
+        const lcMatch = lcUrl.match(/leetcode\.com\/u\/([^\/]+)/);
+        if (!lcMatch) return;
+        const lcUsername = lcMatch[1];
+        try {
+            const res = await fetch(`https://leetcode-api-faisalshohag.vercel.app/${lcUsername}`);
+            const data = await res.json();
+            if(data.totalSolved !== undefined) {
+                document.getElementById('lc-total').textContent = data.totalSolved;
+                document.getElementById('lc-easy').textContent = data.easySolved;
+                document.getElementById('lc-medium').textContent = data.mediumSolved;
+                document.getElementById('lc-hard').textContent = data.hardSolved;
+            }
+        } catch(e) { console.error('LeetCode error', e); }
+    }
+    fetchLeetcode();
+
+    // Interactive Terminal
+    const termInput = document.getElementById('terminal-input');
+    const termBody = document.getElementById('terminal-body');
+    const commands = {
+        'help': 'Available commands: <br> - <span style="color: var(--accent2);">whoami</span>: brief intro<br> - <span style="color: var(--accent2);">clear</span>: clears terminal<br> - <span style="color: var(--accent2);">contact</span>: shows email',
+        'whoami': 'Aditya Kumar Parashar. ML Engineer & Deep Learning Enthusiast.',
+        'clear': '',
+        'contact': 'Email: maiadihoon@gmail.com'
+    };
+    if (termInput) {
+        termInput.addEventListener('keydown', function(e) {
+            if(audioEnabled) playTick(700, 0.01);
+            if (e.key === 'Enter') {
+                const val = termInput.value.trim().toLowerCase();
+                if (val) {
+                    termBody.innerHTML += `<div><span class="prompt">guest@aditya:~$</span> ${val}</div>`;
+                    if (val === 'clear') { termBody.innerHTML = ''; } 
+                    else if (commands[val]) { termBody.innerHTML += `<div>${commands[val]}</div>`; } 
+                    else { termBody.innerHTML += `<div style="color: #ff5f56;">Command not found.</div>`; }
+                    termBody.scrollTop = termBody.scrollHeight;
+                }
+                termInput.value = '';
+            }
+        });
+        document.querySelector('.terminal-container').addEventListener('click', () => termInput.focus());
+    }
+
+    // Intersection Observer
+    const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => { if(entry.isIntersecting) { entry.target.classList.add('is-visible'); obs.unobserve(entry.target); } });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.fade-in-section').forEach(s => observer.observe(s));
+
+    // Dynamic GitHub Repos
+    document.addEventListener("DOMContentLoaded", async function() {
+        const githubUsername = "ADITY1AT";
+        try {
+            const response = await fetch(`https://api.github.com/users/${githubUsername}/repos?type=public&sort=updated&per_page=12`);
+            const targetRepos = await response.json();
+            const grid = document.getElementById('github-grid');
+            grid.innerHTML = '';
+            targetRepos.forEach(repo => {
+                if (repo.fork) return;
+                const lang = repo.language || 'Other';
+                const techTagString = repo.language ? `<span class="tech-tag">${repo.language}</span>` : '';
+                const card = `
+                <div class="project-card fade-in-section is-visible hover-target-light" data-lang="${lang}">
+                    <h3>${repo.name}</h3><p class="project-desc">${repo.description || ''}</p>
+                    <div class="tech-tags">${techTagString}</div>
+                    <div class="github-stats-bar"><span>⭐ ${repo.stargazers_count}</span><span>🍴 ${repo.forks_count}</span></div>
+                    <a href="${repo.html_url}" class="project-link hover-target" target="_blank">View Code →</a>
+                </div>`;
+                grid.insertAdjacentHTML('beforeend', card);
+            });
+            
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => btn.addEventListener('click', (e) => {
+                filterBtns.forEach(b => b.classList.remove('active')); e.target.classList.add('active');
+                const filterValue = e.target.getAttribute('data-filter');
+                document.querySelectorAll('.project-card').forEach(card => card.style.display = (filterValue === 'all' || card.getAttribute('data-lang') === filterValue) ? 'flex' : 'none');
+            }));
+        } catch(e) { document.getElementById('github-grid').innerHTML = '<p style="color: coral;">Failed to load repos.</p>'; }
+    });
+</script>
+
+</body>
+</html>

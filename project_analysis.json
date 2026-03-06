@@ -1,0 +1,62 @@
+{
+    "projects": [
+        {
+            "name": "Agricultural Drone",
+            "tags": [
+                "Hardware / IoT"
+            ],
+            "score": "10/10",
+            "highlights": [
+                "\u2705 Has quantified result \u2014 great!",
+                "\u2705 Has demo/GitHub link"
+            ],
+            "original": {
+                "name": "Agricultural Drone",
+                "description": "8-arm drone for distributing fertilizer in fields",
+                "tech_stack": "Raspberry Pi, Python, Arduino, IoT sensors",
+                "problem_solved": "Manual fertilizer distribution is slow and uneven",
+                "result": "Covers 2x more area than manual distribution",
+                "demo_link": "https://github.com/ADITY1AT"
+            }
+        },
+        {
+            "name": "Customer Churn Prediction",
+            "tags": [
+                "ML/AI"
+            ],
+            "score": "10/10",
+            "highlights": [
+                "\u2705 Has quantified result \u2014 great!",
+                "\u2705 Has demo/GitHub link"
+            ],
+            "original": {
+                "name": "Customer Churn Prediction",
+                "description": "ML model to predict customer churn in SaaS",
+                "tech_stack": "Python, TensorFlow, Scikit-learn",
+                "problem_solved": "Companies lose revenue when customers unexpectedly cancel subscriptions",
+                "result": "Achieved 92% accuracy, helping reduce churn by 15% in test cohort",
+                "demo_link": "https://github.com/ADITY1AT"
+            }
+        },
+        {
+            "name": "Developer Portfolio",
+            "tags": [
+                "ML/AI",
+                "Web Development"
+            ],
+            "score": "9/10",
+            "highlights": [
+                "\u2705 Has demo/GitHub link",
+                "\ud83d\udca1 Try to quantify the result (e.g. 95% accuracy, 40% faster)"
+            ],
+            "original": {
+                "name": "Developer Portfolio",
+                "description": "Interactive developer portfolio website",
+                "tech_stack": "React, Node.js, HTML, CSS",
+                "problem_solved": "Need a centralized, professional way to showcase ML and Web projects",
+                "result": "Increased project visibility and serves as a living resume",
+                "demo_link": "https://github.com/ADITY1AT"
+            }
+        }
+    ]
+}
